@@ -44,3 +44,5 @@ export function clasificarAsins(valores) {
 
   return { validos, invalidos };
 }
+
+// Marca temporal del smoke test de instalacion.
