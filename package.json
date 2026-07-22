@@ -1,0 +1,13 @@
+{
+  "name": "finn-loop-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sandbox para estrenar el ciclo Finn-loop sobre codigo real pero desechable",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
