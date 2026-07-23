@@ -41,18 +41,29 @@ Lado GitHub — completo y verificado:
 - [x] Etiquetas de GitHub: `loop-approved`, `loop-changes-requested`, `needs-human-review`
 - [x] Ciclo `rama → PR → check obligatorio → merge` validado end to end (PR #2)
 
-Lado Linear — pendiente:
+Lado Linear — en curso:
 
-- [ ] Conector de Linear autorizado
-- [ ] Placeholder `TEAM` sustituido por el team key real (5 ocurrencias en las
-      tres skills; localizarlas con `grep -rn TEAM .claude/skills/`)
+- [x] Conector de Linear autorizado
+- [x] Placeholder `TEAM` sustituido por el team key `AUD` (5 ocurrencias en las
+      tres skills; comprobar con `grep -rn AUD .claude/skills/`)
+- [ ] Team `AUD` creado en Linear y key confirmado
 - [ ] Etiquetas de Linear: `agent-ready`, `blocked`
 
-Mientras esas tres casillas sigan sin marcar, `/audasin-spec` y `/audasin-build`
-no pueden funcionar: ambos leen y escriben en Linear.
+Las dos primeras están hechas pero **no verificadas contra Linear**: el key `AUD`
+se fijó en las skills antes de crear el team.
+
+Esa distinción importa porque el fallo es silencioso. Si el team `AUD` no existe,
+`audasin-build` no da error: su paso 2 trata una consulta sin resultados como
+cola vacía ("If the queue is empty, say so and end the pass"), que es
+indistinguible de "no hay trabajo pendiente". El loop parecería sano mientras no
+hace nada. Conviene confirmar el key en Linear antes de fiarse de un pase en
+vacío.
+
+Mientras las dos casillas pendientes sigan sin marcar, `/audasin-spec` y
+`/audasin-build` no pueden funcionar: ambos leen y escriben en Linear.
 
 `/audasin-review` sí arranca sin Linear, pero no sirve de mucho todavía: al no
-poder resolver el `Closes TEAM-NNN` del cuerpo del PR, registra "no linked issue"
+poder resolver el `Closes AUD-NNN` del cuerpo del PR, registra "no linked issue"
 como must-fix y escala el PR a `needs-human-review`. Es el comportamiento
 correcto —el reviewer no aprueba lo que no puede contrastar contra un contrato—
 pero significa que hasta tener Linear no hay ningún tramo del ciclo que se cierre
