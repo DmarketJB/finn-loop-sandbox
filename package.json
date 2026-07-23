@@ -1,9 +1,9 @@
 {
-  "name": "finn-loop-sandbox",
+  "name": "audasin-loop-sandbox",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Sandbox para estrenar el ciclo Finn-loop sobre codigo real pero desechable",
+  "description": "Sandbox para estrenar el ciclo AudASIN Loop sobre codigo real pero desechable",
   "scripts": {
     "test": "node --test"
   },

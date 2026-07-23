@@ -1,5 +1,5 @@
 // Utilidades de ASIN de Amazon. Codigo deliberadamente pequeno: existe para dar
-// al builder de Finn-loop algo real que modificar y al CI algo real que ejecutar.
+// al builder del AudASIN Loop algo real que modificar y al CI algo real que ejecutar.
 
 const PATRON_ASIN = /^B0[A-Z0-9]{8}$/;
 

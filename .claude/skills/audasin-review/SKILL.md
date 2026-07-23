@@ -1,9 +1,9 @@
 ---
-name: finn-review
-description: Review open PRs against their linked Linear issues and required GitHub checks, then post a three-group verdict with Finn-loop labels. Use when asked to run Finn-loop's reviewer or review its PR queue. Designed for /loop; never merges or pushes code.
+name: audasin-review
+description: Review open PRs against their linked Linear issues and required GitHub checks, then post a three-group verdict with AudASIN loop labels. Use when asked to run the AudASIN loop reviewer or review its PR queue. Designed for /loop; never merges or pushes code.
 ---
 
-# Finn-loop reviewer
+# AudASIN loop reviewer
 
 One pass = one PR reviewed. Under `/loop`, each iteration runs this skill once.
 
@@ -14,7 +14,7 @@ gh pr list --state open --json number,title,labels,isDraft,headRefOid,updatedAt,
 ```
 
 Skip drafts. For each PR, find the latest comment whose first line is
-`Finn-loop review of COMMIT_SHA`.
+`AudASIN review of COMMIT_SHA`.
 
 Skip a PR when that recorded SHA equals its current `headRefOid` and it already
 has `loop-approved`, `loop-changes-requested`, or `needs-human-review`. Review
@@ -59,7 +59,7 @@ gh pr checks NUMBER --required --json bucket,name,state,link
 - Failed required checks are `[CI]` must-fix findings.
 - A merge conflict is a `[DEFECT]` must-fix finding.
 - If the repository has no required checks, mark the PR for human escalation;
-  do not apply `loop-approved`. Finn-loop does not treat missing CI as green.
+  do not apply `loop-approved`. The AudASIN loop does not treat missing CI as green.
 
 Review the exact `headRefOid` used for this evidence. Re-fetch it immediately
 before posting. If it changed, discard the review and start again on a future
@@ -70,7 +70,7 @@ pass.
 Post one comment in this structure:
 
 ```md
-Finn-loop review of COMMIT_SHA
+AudASIN review of COMMIT_SHA
 
 CI: required checks passed | failed | not configured
 Mergeability: clean | conflicting
@@ -105,8 +105,8 @@ them so an absent label does not fail the command:
 
 The escalation path deliberately leaves the automated repair queue. A human
 must resolve the reason, change the issue or repository configuration as
-needed, and remove `needs-human-review` before Finn-loop reviews that unchanged
-commit again.
+needed, and remove `needs-human-review` before the AudASIN loop reviews that
+unchanged commit again.
 
 ## 5. Hard limits
 

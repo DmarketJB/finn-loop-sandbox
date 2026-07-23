@@ -1,9 +1,9 @@
 ---
-name: finn-build
-description: Claim the next safe agent-ready issue from Linear, implement it, and open a PR. Use when asked to run Finn-loop's builder, work the approved queue, or fix Finn-loop review feedback. Designed for /loop; one pass does one unit of work.
+name: audasin-build
+description: Claim the next safe agent-ready issue from Linear, implement it, and open a PR. Use when asked to run the AudASIN loop builder, work the approved queue, or fix AudASIN loop review feedback. Designed for /loop; one pass does one unit of work.
 ---
 
-# Finn-loop builder
+# AudASIN loop builder
 
 One pass = one unit of work: fix review feedback on one existing PR, or build
 one issue end to end. Under `/loop`, each iteration runs this skill once.
@@ -32,7 +32,7 @@ Skip every PR carrying `needs-human-review`; it has left the automated repair
 queue until a human resolves the escalation.
 
 If any PR remains, choose the least recently updated one. Read its linked
-Linear issue and latest `Finn-loop review of COMMIT_SHA` verdict. Check out its
+Linear issue and latest `AudASIN review of COMMIT_SHA` verdict. Check out its
 branch, fix only the "Must fix before merge" items, run the relevant checks,
 push, remove `loop-changes-requested`, and comment with what changed. End this
 pass.
