@@ -33,12 +33,27 @@ npm test
 
 ## Estado de la instalación
 
-- [x] Skills copiadas a `.claude/skills/`
+Lado GitHub — completo y verificado:
+
+- [x] Skills instaladas en `.claude/skills/` como `audasin-{spec,build,review}`
 - [x] CI con check obligatorio (`test`)
+- [x] Protección de rama activa en `main`
 - [x] Etiquetas de GitHub: `loop-approved`, `loop-changes-requested`, `needs-human-review`
+- [x] Ciclo `rama → PR → check obligatorio → merge` validado end to end (PR #2)
+
+Lado Linear — pendiente:
+
 - [ ] Conector de Linear autorizado
-- [ ] Placeholder `TEAM` sustituido por el team key real de Linear
+- [ ] Placeholder `TEAM` sustituido por el team key real (5 ocurrencias en las
+      tres skills; localizarlas con `grep -rn TEAM .claude/skills/`)
 - [ ] Etiquetas de Linear: `agent-ready`, `blocked`
 
-Mientras las tres últimas casillas sigan sin marcar, `/audasin-spec` y `/audasin-build`
+Mientras esas tres casillas sigan sin marcar, `/audasin-spec` y `/audasin-build`
 no pueden funcionar: ambos leen y escriben en Linear.
+
+`/audasin-review` sí arranca sin Linear, pero no sirve de mucho todavía: al no
+poder resolver el `Closes TEAM-NNN` del cuerpo del PR, registra "no linked issue"
+como must-fix y escala el PR a `needs-human-review`. Es el comportamiento
+correcto —el reviewer no aprueba lo que no puede contrastar contra un contrato—
+pero significa que hasta tener Linear no hay ningún tramo del ciclo que se cierre
+solo.
