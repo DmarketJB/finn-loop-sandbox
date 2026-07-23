@@ -1,6 +1,6 @@
 ---
-name: finn-spec
-description: Interview the user about a raw idea until confident, then file a build-ready issue in Linear. Use when asked to run Finn-loop's spec interview, draft a queue-ready issue, or plan a feature. Interactive — requires the user present; never run unattended.
+name: audasin-spec
+description: Interview the user about a raw idea until confident, then file a build-ready issue in Linear. Use when asked to run the AudASIN loop spec interview, draft a queue-ready issue, or plan a feature. Interactive — requires the user present; never run unattended.
 ---
 
 # Spec interview
