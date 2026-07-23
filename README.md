@@ -41,30 +41,35 @@ Lado GitHub — completo y verificado:
 - [x] Etiquetas de GitHub: `loop-approved`, `loop-changes-requested`, `needs-human-review`
 - [x] Ciclo `rama → PR → check obligatorio → merge` validado end to end (PR #2)
 
-Lado Linear — en curso:
+Lado Linear — completo y verificado:
 
 - [x] Conector de Linear autorizado
-- [x] Placeholder `TEAM` sustituido por el team key `AUD` (5 ocurrencias en las
-      tres skills; comprobar con `grep -rn AUD .claude/skills/`)
-- [ ] Team `AUD` creado en Linear y key confirmado
-- [ ] Etiquetas de Linear: `agent-ready`, `blocked`
+- [x] Placeholder `TEAM` sustituido por el team key `YAS` (5 ocurrencias en las
+      tres skills; comprobar con `grep -rn YAS .claude/skills/`)
+- [x] Team `YAS` confirmado en Linear vía el conector
+- [x] Etiquetas `agent-ready` y `blocked` creadas en ese team
 
-Las dos primeras están hechas pero **no verificadas contra Linear**: el key `AUD`
-se fijó en las skills antes de crear el team.
+El sandbox usa el team que ya existía en el workspace (`YAS`, "Yasmani Jimenez
+Barrera") en lugar de uno propio: es un repo desechable y no justifica crear
+estructura nueva en Linear.
 
-Esa distinción importa porque el fallo es silencioso. Si el team `AUD` no existe,
-`audasin-build` no da error: su paso 2 trata una consulta sin resultados como
-cola vacía ("If the queue is empty, say so and end the pass"), que es
-indistinguible de "no hay trabajo pendiente". El loop parecería sano mientras no
-hace nada. Conviene confirmar el key en Linear antes de fiarse de un pase en
-vacío.
+## Cómo leer un pase en vacío
 
-Mientras las dos casillas pendientes sigan sin marcar, `/audasin-spec` y
-`/audasin-build` no pueden funcionar: ambos leen y escriben en Linear.
+`audasin-build` trata una consulta sin resultados como cola vacía —*"If the
+queue is empty, say so and end the pass"*—, así que **"no hay trabajo pendiente"
+y "el filtro no encuentra nada" se ven exactamente igual**. Un pase que no hace
+nada no prueba que el loop funcione.
 
-`/audasin-review` sí arranca sin Linear, pero no sirve de mucho todavía: al no
-poder resolver el `Closes AUD-NNN` del cuerpo del PR, registra "no linked issue"
-como must-fix y escala el PR a `needs-human-review`. Es el comportamiento
-correcto —el reviewer no aprueba lo que no puede contrastar contra un contrato—
-pero significa que hasta tener Linear no hay ningún tramo del ciclo que se cierre
-solo.
+Si esperabas trabajo y el pase salió en vacío, comprobar en este orden:
+
+1. Que la issue esté en el team `YAS`.
+2. Que lleve la etiqueta `agent-ready` **exacta** — minúscula y con guion. El
+   filtro compara strings, así que `Agent Ready` o `agent_ready` no valen.
+3. Que no esté asignada a nadie y no lleve `blocked`.
+
+## Qué falta para cerrar el ciclo entero
+
+Nada de configuración. Para ver el loop completo hace falta una issue real:
+redactarla con `/audasin-spec`, aplicarle `agent-ready` a mano en Linear —esa
+etiqueta es la aprobación humana, ninguna skill la pone— y lanzar
+`/audasin-build`.
